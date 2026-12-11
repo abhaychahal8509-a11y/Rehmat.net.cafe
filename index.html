@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rehmat Internet Cafe – Digital Services Center</title>
+<meta name="claude:search" content="Website for Rehmat Internet Cafe, a digital service center for government job forms, PAN and Aadhaar help, printing, scanning and train tickets. Dark and gold animated business site. Visitors tap a service to order on WhatsApp; the owner edits prices and content in an admin panel.">
+<meta name="description" content="Rehmat Internet Cafe is a professional online service center providing government form filling, printing, scanning, ticket booking, PAN card help, Aadhaar services, and digital solutions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dark: #9A7A2A;
+    --ink: #0A0A0F;
+    --ink2: #12121A;
+    --ink3: #1C1C28;
+    --surface: #16161F;
+    --text: #E8E4D8;
+    --text-muted: #9A9580;
+    --accent: #4CAFB8;
+    --accent2: #E85D4A;
+    --white: #FAF8F2;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-trail {
+    position: fixed; width: 36px; height: 36px;
+    border: 1.5px solid var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.35s cubic-bezier(.16,1,.3,1), width 0.4s, height 0.4s, opacity 0.3s;
+    opacity: 0.5;
+  }
+  body:hover .cursor { opacity: 1; }
+  a:hover ~ .cursor, button:hover ~ .cursor { width: 20px; height: 20px; }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+    padding: 1.4rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(10,10,15,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(0px);
+    transition: all 0.5s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    padding: 1rem 4rem;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--text); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500;
+    position: relative; transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0; right: 100%;
+    height: 1px; background: var(--gold);
+    transition: right 0.4s cubic-bezier(.16,1,.3,1);
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { right: 0; }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 0.6rem 1.6rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: none; transition: all 0.3s;
+    font-weight: 600;
+  }
+  .nav-cta:hover {
+    background: var(--gold); color: var(--ink);
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 7rem 2rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 80%, rgba(76,175,184,0.05) 0%, transparent 60%),
+                linear-gradient(180deg, #0A0A0F 0%, #0E0E18 100%);
+  }
+
+  /* ANIMATED GRID */
+  .hero-grid {
+    position: absolute; inset: 0; overflow: hidden;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 25s linear infinite;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+  @keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+  }
+
+  /* FLOATING ORBS */
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(60px); pointer-events: none; opacity: 0.25;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .orb1 { width: 400px; height: 400px; background: var(--gold); top: -100px; left: -100px; animation-delay: 0s; }
+  .orb2 { width: 300px; height: 300px; background: var(--accent); bottom: 0; right: -80px; animation-delay: -3s; }
+  .orb3 { width: 200px; height: 200px; background: var(--accent2); top: 50%; left: 30%; animation-delay: -5s; opacity: 0.1; }
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    33% { transform: translate(30px,-20px) scale(1.05); }
+    66% { transform: translate(-20px, 15px) scale(0.95); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.3em;
+    color: var(--gold); text-transform: uppercase;
+    margin-bottom: 1.5rem; position: relative; z-index: 2;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold); opacity: 0.5;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 900; line-height: 1;
+    text-align: center; position: relative; z-index: 2;
+    opacity: 0; animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title .line1 { display: block; color: var(--white); }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% auto;
+    animation: shimmer 4s linear infinite, fadeUp 1s 0.5s forwards;
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  .hero-desc {
+    max-width: 560px; text-align: center;
+    font-size: 1.05rem; color: var(--text-muted); line-height: 1.8;
+    margin: 2rem auto 0; position: relative; z-index: 2;
+    opacity: 0; animation: fadeUp 1s 0.8s forwards;
+  }
+  .hero-btns {
+    display: flex; gap: 1.2rem; margin-top: 2.8rem;
+    flex-wrap: wrap; justify-content: center;
+    position: relative; z-index: 2;
+    opacity: 0; animation: fadeUp 1s 1s forwards;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: var(--ink); border: none;
+    padding: 1rem 2.4rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; cursor: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 50px rgba(201,168,76,0.3);
+  }
+  .btn-secondary {
+    background: transparent; border: 1px solid rgba(201,168,76,0.4);
+    color: var(--text); padding: 1rem 2.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; cursor: none;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold); color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .hero-stats {
+    display: flex; gap: 4rem; margin-top: 4rem;
+    position: relative; z-index: 2;
+    opacity: 0; animation: fadeUp 1s 1.2s forwards;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 900;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-top: 0.3rem; display: block;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    padding: 1.5rem 0; overflow: hidden;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    background: rgba(201,168,76,0.03);
+    position: relative; z-index: 2;
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap; width: max-content;
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 1rem;
+    padding: 0 2.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .marquee-item .dot { color: var(--gold); font-size: 1.2rem; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS COMMON */
+  section { position: relative; z-index: 2; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before { content: '//'; opacity: 0.5; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--white);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ABOUT */
+  #about {
+    padding: 8rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem;
+    position: relative; overflow: hidden;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--accent) 100%);
+  }
+  .about-card-accent {
+    position: absolute; bottom: -30px; right: -30px;
+    width: 150px; height: 150px;
+    background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .about-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-style: italic;
+    line-height: 1.6; color: var(--text);
+    position: relative; z-index: 1;
+  }
+  .about-quote::before {
+    content: '"'; font-size: 5rem; line-height: 0;
+    color: var(--gold); opacity: 0.2;
+    position: absolute; top: 2rem; left: -1rem;
+  }
+  .about-floating {
+    position: absolute; top: -2rem; right: -2rem;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 1.2rem 1.8rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    text-align: center;
+  }
+  .about-floating span { display: block; font-size: 0.65rem; font-family: 'Space Mono', monospace; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.2rem; }
+
+  .about-content p {
+    color: var(--text-muted); line-height: 1.9; margin-bottom: 1.5rem;
+    font-size: 1.02rem;
+  }
+  .about-values {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+  .value-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.9rem; color: var(--text);
+    padding: 0.8rem; border: 1px solid rgba(201,168,76,0.1);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .value-item:hover {
+    border-color: rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.04);
+  }
+  .value-icon { color: var(--gold); font-size: 1.1rem; }
+
+  /* SERVICES */
+  #services {
+    padding: 8rem 4rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(201,168,76,0.02) 50%, transparent 100%);
+  }
+  .services-header { text-align: center; margin-bottom: 5rem; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5px;
+    max-width: 1300px; margin: 0 auto;
+    background: rgba(201,168,76,0.08);
+    border: 1.5px solid rgba(201,168,76,0.08);
+  }
+  .service-card {
+    background: var(--ink2);
+    padding: 3rem 2.8rem;
+    position: relative; overflow: hidden;
+    transition: background 0.4s;
+    cursor: none;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.04), transparent);
+    transition: left 0.6s ease;
+  }
+  .service-card:hover::before { left: 100%; }
+  .service-card:hover { background: var(--ink3); }
+  .service-card-top {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 2rem;
+  }
+  .service-icon {
+    width: 56px; height: 56px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .service-card:hover .service-icon {
+    background: rgba(201,168,76,0.2);
+    border-color: var(--gold);
+  }
+  .service-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    color: rgba(201,168,76,0.3);
+  }
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .service-list {
+    list-style: none;
+  }
+  .service-list li {
+    color: var(--text-muted);
+    font-size: 0.9rem; padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: center; gap: 0.7rem;
+    transition: color 0.2s;
+  }
+  .service-card:hover .service-list li { color: var(--text); }
+  .service-list li::before { content: '→'; color: var(--gold); font-size: 0.8rem; flex-shrink: 0; }
+  .service-bar {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--accent) 100%);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.5s cubic-bezier(.16,1,.3,1);
+  }
+  .service-card:hover .service-bar { transform: scaleX(1); }
+
+  /* WHY CHOOSE */
+  #why {
+    padding: 8rem 4rem;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center; margin-top: 4rem;
+  }
+  .why-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .why-item {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding: 1.8rem; border: 1px solid rgba(201,168,76,0.1);
+    background: var(--surface);
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .why-item:hover {
+    border-color: rgba(201,168,76,0.3);
+    transform: translateX(8px);
+  }
+  .why-item-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 900;
+    color: rgba(201,168,76,0.15); line-height: 1;
+    flex-shrink: 0;
+    transition: color 0.3s;
+  }
+  .why-item:hover .why-item-num { color: rgba(201,168,76,0.4); }
+  .why-item-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .why-item-content p {
+    color: var(--text-muted); font-size: 0.9rem; line-height: 1.7;
+  }
+
+  .why-visual {
+    position: relative;
+  }
+  .why-big-card {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    padding: 4rem 3rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .why-big-card::before {
+    content: '';
+    position: absolute; inset: -50%;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.05) 20px,
+      rgba(255,255,255,0.05) 21px
+    );
+    animation: patternMove 20s linear infinite;
+  }
+  @keyframes patternMove {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(42px, 42px); }
+  }
+  .why-big-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-style: italic;
+    color: rgba(10,10,15,0.7); margin-bottom: 1rem;
+    position: relative; z-index: 1;
+  }
+  .why-big-card .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 7rem; font-weight: 900;
+    color: var(--ink); line-height: 1;
+    position: relative; z-index: 1;
+  }
+  .why-big-card p {
+    color: rgba(10,10,15,0.7); font-size: 0.85rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    position: relative; z-index: 1; margin-top: 0.5rem;
+  }
+  .why-secondary-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 1rem;
+  }
+  .why-sec-card {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 1.5rem; text-align: center;
+    transition: border-color 0.3s;
+  }
+  .why-sec-card:hover { border-color: rgba(201,168,76,0.4); }
+  .why-sec-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 900;
+    color: var(--gold);
+  }
+  .why-sec-card .lbl {
+    font-size: 0.75rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+
+  /* MISSION & VISION */
+  #mission {
+    padding: 8rem 4rem;
+    background: var(--ink2);
+    border-top: 1px solid rgba(201,168,76,0.08);
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+  .mv-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; max-width: 1300px; margin: 4rem auto 0;
+    background: rgba(201,168,76,0.08);
+  }
+  .mv-card {
+    background: var(--ink2); padding: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .mv-card::before {
+    content: attr(data-label);
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem; font-weight: 900;
+    color: rgba(201,168,76,0.04);
+    position: absolute; top: -1rem; right: -1rem;
+    line-height: 1; pointer-events: none;
+  }
+  .mv-card .icon {
+    font-size: 3rem; margin-bottom: 2rem; display: block;
+  }
+  .mv-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--gold); margin-bottom: 1.5rem;
+  }
+  .mv-card p {
+    color: var(--text-muted); line-height: 1.9; font-size: 1rem;
+  }
+
+  /* CONTACT */
+  #contact {
+    padding: 8rem 4rem;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    margin-top: 4rem; align-items: start;
+  }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--white); margin-bottom: 1.5rem;
+  }
+  .contact-info p {
+    color: var(--text-muted); line-height: 1.8; margin-bottom: 2.5rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(201,168,76,0.12);
+    background: var(--surface);
+    text-decoration: none; color: var(--text);
+    transition: all 0.3s;
+  }
+  .contact-link:hover {
+    border-color: rgba(201,168,76,0.4);
+    color: var(--gold);
+    transform: translateX(6px);
+  }
+  .contact-link .cl-icon { font-size: 1.3rem; flex-shrink: 0; }
+  .contact-link .cl-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 0.2rem; }
+  .contact-link .cl-val { font-size: 0.95rem; font-weight: 500; }
+
+  .contact-form-area {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 3rem;
+  }
+  .contact-form-area h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--white);
+    margin-bottom: 2rem;
+  }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block; font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 0.6rem;
+  }
+  .form-group input, .form-group textarea {
+    width: 100%; background: var(--ink2);
+    border: 1px solid rgba(201,168,76,0.15);
+    color: var(--text); padding: 0.9rem 1.2rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    outline: none; transition: border-color 0.3s;
+    resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { height: 120px; }
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    border: none; color: var(--ink);
+    padding: 1.1rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: none; transition: all 0.3s;
+  }
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.25);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 4rem;
+  }
+  .footer-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 2rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900; color: var(--gold);
+  }
+  .footer-logo span { color: var(--text-muted); }
+  .footer-copy {
+    font-size: 0.82rem; color: var(--text-muted);
+    text-align: center;
+  }
+  .footer-social { display: flex; gap: 1rem; }
+  .social-btn {
+    width: 42px; height: 42px;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); text-decoration: none;
+    font-size: 1.1rem; transition: all 0.3s;
+  }
+  .social-btn:hover {
+    border-color: var(--gold); color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  /* SCROLL ANIMATION */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    z-index: 3; opacity: 0; animation: fadeUp 1s 1.6s forwards;
+  }
+  .scroll-indicator span {
+    font-family: 'Space Mono', monospace; font-size: 0.6rem;
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted);
+  }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.8); }
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--accent));
+    z-index: 1000; transition: width 0.1s linear;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav.scrolled { padding: 0.9rem 1.5rem; }
+    .nav-links { display: none; }
+    #about, .why-grid, .mv-grid, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    #about, #services, #why, #mission, #contact { padding: 5rem 1.5rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; justify-content: center; }
+    footer { padding: 2.5rem 1.5rem; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .about-floating { display: none; }
+    .services-grid { grid-template-columns: 1fr; }
+    body { cursor: auto; }
+    .cursor, .cursor-trail { display: none; }
+  }
+
+  .announce{position:relative;z-index:600;background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark));color:var(--ink);text-align:center;font-size:.82rem;font-weight:600;padding:.55rem 1rem;display:none}
+  .admin-btn{background:none;border:none;color:rgba(154,149,128,.55);font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;padding:.4rem .6rem;transition:color .3s}
+  .admin-btn:hover{color:var(--gold)}
+  .modal{position:fixed;inset:0;z-index:10000;background:rgba(5,5,9,.85);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1rem;cursor:auto}
+  .modal.open{display:flex;animation:fadeUp .4s forwards}
+  .modal *{cursor:auto}.modal button{cursor:pointer}
+  .modal-box{background:var(--surface);border:1px solid rgba(201,168,76,.3);width:100%;max-width:440px;padding:2.2rem;position:relative}
+  .modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--accent))}
+  .modal-box h3{font-family:'Playfair Display',serif;color:var(--white);font-size:1.5rem;margin-bottom:.4rem}
+  .modal-box .sub{color:var(--text-muted);font-size:.85rem;margin-bottom:1.5rem;line-height:1.6}
+  .modal-x{position:absolute;top:.8rem;right:1rem;background:none;border:none;color:var(--text-muted);font-size:1.5rem}
+  .msg{font-size:.8rem;margin-top:.8rem;min-height:1.1rem;color:var(--accent2)}
+  .msg.ok{color:var(--accent)}
+  @media (hover:none){body{cursor:auto}.cursor,.cursor-trail{display:none}}
+
+  .announce{position:fixed;bottom:0;left:0;right:0}
+  .service-list li{padding:0!important}
+  .svc{display:flex;align-items:center;gap:.6rem;width:100%;padding:.55rem 0;color:inherit;text-decoration:none;cursor:none;font-size:.9rem;transition:color .2s}
+  .svc .nm{flex:1;transition:color .2s}.svc:hover .nm{color:var(--gold)}
+  .svc .price{font-family:'Space Mono',monospace;font-size:.75rem;color:var(--gold)}
+  .svc .wa{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);opacity:0;transition:opacity .3s;white-space:nowrap}
+  .svc:hover .wa{opacity:1}
+  @media(hover:none){.svc .wa{opacity:1}}
+  .modal-box.wide{max-width:760px;max-height:90vh;overflow:auto}
+  .ac{border:1px solid rgba(201,168,76,.15);padding:1rem;margin-bottom:1rem;background:var(--ink2)}
+  .ar{display:flex;gap:.5rem;margin-bottom:.5rem}
+  .ar input,.ar textarea{flex:1;min-width:0;background:var(--ink);border:1px solid rgba(201,168,76,.15);color:var(--text);padding:.6rem .8rem;font-family:inherit;font-size:.9rem;outline:none}
+  .ar input.sm{flex:0 0 100px}
+  .mini{background:transparent;border:1px solid rgba(201,168,76,.35);color:var(--gold);padding:.45rem .8rem;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-family:inherit}
+  .mini:hover{background:var(--gold);color:var(--ink)}
+  .adm-h{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:1.6rem 0 .8rem}
+  .savebar{position:sticky;bottom:-2.2rem;background:var(--surface);padding:1rem 0;margin-top:1rem}
+  .toast{position:fixed;left:50%;bottom:3.5rem;transform:translateX(-50%);background:var(--gold);color:var(--ink);padding:.8rem 1.4rem;font-weight:600;z-index:10001;font-size:.85rem;max-width:90vw;text-align:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script type="application/json" id="siteState">{"brand": "Rehmat Internet Cafe", "logo1": "Rehmat", "logo2": "Cafe", "title1": "Rehmat", "title2": "Internet Cafe", "tagline": "Fast, reliable, and affordable online services for students, job seekers, and the general public. Your one-stop digital partner.", "notice": "", "whatsapp": "", "phone": "", "address": "", "hours": "", "instagram": "https://www.instagram.com/rehmat.net.cafe/", "website": "https://rehmatnetcafe.vercel.app/index.html", "about1": "Rehmat Internet Cafe is a modern digital service center dedicated to providing reliable online solutions and internet services. We help students, job seekers, and the general public with online forms, railway recruitment applications, government services, and much more.", "about2": "Our focus is customer satisfaction, quick response, and accurate service. Whether you need help with government applications, online registrations, or document services, Rehmat Internet Cafe is your trusted partner.", "mission": "To make digital and online services simple, accessible, and affordable for everyone. We aim to help customers complete their online work safely and correctly.", "vision": "To become one of the most trusted internet cafes and digital service centers by providing quality service and customer satisfaction.", "services": [{"icon": "📋", "title": "Government Job Forms", "items": [{"name": "Railway Recruitment Forms", "price": ""}, {"name": "SSC Forms", "price": ""}, {"name": "Police Recruitment Forms", "price": ""}, {"name": "Army Forms", "price": ""}, {"name": "Government Vacancy Applications", "price": ""}]}, {"icon": "🪪", "title": "Online Documentation", "items": [{"name": "PAN Card Assistance", "price": ""}, {"name": "Aadhaar Related Help", "price": ""}, {"name": "Voter ID Services", "price": ""}, {"name": "Passport Form Help", "price": ""}, {"name": "KYC Verification", "price": ""}]}, {"icon": "🖨️", "title": "Printing & Scanning", "items": [{"name": "Black & White Printouts", "price": ""}, {"name": "Color Printouts", "price": ""}, {"name": "Document Scanning", "price": ""}, {"name": "Xerox / Photocopy", "price": ""}, {"name": "Lamination Services", "price": ""}]}, {"icon": "🎓", "title": "Student Services", "items": [{"name": "Scholarship Forms", "price": ""}, {"name": "College Admission Forms", "price": ""}, {"name": "Exam Registration", "price": ""}, {"name": "Resume / CV Making", "price": ""}]}, {"icon": "🎫", "title": "Ticket & Online Services", "items": [{"name": "Train Ticket Booking", "price": ""}, {"name": "Online Bill Payments", "price": ""}, {"name": "Internet Browsing", "price": ""}, {"name": "Online Registrations", "price": ""}]}], "why": [{"t": "Fast & Reliable Service", "d": "We process your work quickly and accurately."}, {"t": "Affordable Pricing", "d": "Quality service at prices that make sense."}, {"t": "Friendly Customer Support", "d": "Our team guides you step by step."}, {"t": "Experienced Form Assistance", "d": "Experienced help with online forms and applications."}, {"t": "One Place for All Digital Services", "d": "Government forms, printing and more, all in one place."}]}</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=JSON.parse($('#siteState').textContent),E=null,user=null,art=null;
+const digits=n=>String(n||'').replace(/\D/g,'');
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const waUrl=t=>{const n=digits(S.whatsapp);return n?'https://wa.me/'+n+'?text='+encodeURIComponent(t):''};
+const svcMsg=(c,it)=>`Hello ${S.brand}! I want to use this service:\n\n• ${it.name} (${c.title})`+(it.price?`\nPrice: ${it.price}`:'')+`\n\nPlease let me know the next steps.`;
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;$('#app').appendChild(t);setTimeout(()=>t.remove(),3500)};
+const TO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+
+function render(){
+  const cats=S.services,total=cats.reduce((a,c)=>a+c.items.length,0);
+  const gen=waUrl(`Hello ${S.brand}! I need help with a service.`);
+  const genAttr=gen?`href="${esc(gen)}" target="_blank" rel="noopener"`:'href="#contact"';
+  const ig=safe(S.instagram),web=safe(S.website);
+  const cl=(icon,label,val,href)=>{const inner=`<span class="cl-icon">${icon}</span><div><span class="cl-label">${label}</span><span class="cl-val">${esc(val)}</span></div>`;return href?`<a href="${esc(href)}" target="_blank" rel="noopener" class="contact-link">${inner}</a>`:`<div class="contact-link" style="cursor:default">${inner}</div>`};
+  $('#app').innerHTML=`
+<div class="cursor" id="cursor"></div><div class="cursor-trail" id="trail"></div><div class="progress-bar" id="pbar"></div>
+<div class="announce" style="display:${S.notice?'block':'none'}">${esc(S.notice)}</div>
+<nav id="navbar"><a href="#" class="nav-logo">${esc(S.logo1)}<span>${esc(S.logo2)}</span></a>
+<ul class="nav-links"><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#why">Why Us</a></li><li><a href="#contact">Contact</a></li></ul>
+<a class="nav-cta" style="text-decoration:none" ${genAttr}>Order on WhatsApp</a></nav>
+<section id="hero"><div class="hero-bg"></div><div class="hero-grid"></div><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+<p class="hero-eyebrow">Digital Service Center</p>
+<h1 class="hero-title"><span class="line1">${esc(S.title1)}</span><span class="line2">${esc(S.title2)}</span></h1>
+<p class="hero-desc">${esc(S.tagline)}</p>
+<div class="hero-btns"><a href="#services" class="btn-primary">Explore Services</a><a class="btn-secondary" ${genAttr}>Chat on WhatsApp</a></div>
+<div class="hero-stats"><div class="stat"><span class="stat-num" data-count="${cats.length}">0</span><span class="stat-label">Service Categories</span></div>
+<div class="stat"><span class="stat-num" data-count="${total}">0</span><span class="stat-label">Services Offered</span></div>
+<div class="stat"><span class="stat-num" data-count="1">0</span><span class="stat-label">Place For Everything</span></div></div>
+<div class="scroll-indicator"><span>Scroll</span><div class="scroll-line"></div></div></section>
+<div class="marquee-section"><div class="marquee-track">${[0,1].map(()=>cats.map(c=>`<span class="marquee-item"><span class="dot">✦</span> ${esc(c.title)}</span>`).join('')).join('')}${[0,1].map(()=>cats.map(c=>`<span class="marquee-item"><span class="dot">✦</span> ${esc(c.title)}</span>`).join('')).join('')}</div></div>
+<section id="about"><div class="about-visual reveal"><div class="about-card"><div class="about-card-accent"></div><blockquote class="about-quote">We help people complete online work easily, without confusion or delay.</blockquote></div><div class="about-floating"><span>Your</span>Digital Partner</div></div>
+<div class="about-content"><p class="section-label reveal reveal-delay-1">Our Story</p><h2 class="section-title reveal reveal-delay-2">A Trusted <em>Digital</em><br>Service Center</h2>
+<p class="reveal reveal-delay-3" style="margin-top:1.5rem">${esc(S.about1)}</p><p class="reveal reveal-delay-3">${esc(S.about2)}</p>
+<div class="about-values reveal reveal-delay-4"><div class="value-item"><span class="value-icon">⚡</span> Fast Service</div><div class="value-item"><span class="value-icon">💰</span> Affordable</div><div class="value-item"><span class="value-icon">🤝</span> Trusted</div><div class="value-item"><span class="value-icon">🎯</span> Accurate</div></div></div></section>
+<section id="services"><div class="services-header"><p class="section-label reveal" style="justify-content:center">What We Offer</p><h2 class="section-title reveal reveal-delay-1">Our <em>Premium</em> Services</h2><p class="reveal" style="color:var(--text-muted);margin-top:1rem;font-size:.9rem">Tap any service to order it on WhatsApp.</p></div>
+<div class="services-grid">${cats.map((c,i)=>`<div class="service-card reveal reveal-delay-${i%3}"><div class="service-card-top"><div class="service-icon">${esc(c.icon)}</div><span class="service-num">${String(i+1).padStart(2,'0')}</span></div><h3 class="service-title">${esc(c.title)}</h3><ul class="service-list">${c.items.map(it=>{const u=waUrl(svcMsg(c,it));return `<li><a class="svc" ${u?`href="${esc(u)}" target="_blank" rel="noopener"`:'href="#" data-nowa="1"'}><span class="nm">${esc(it.name)}</span>${it.price?`<span class="price">${esc(it.price)}</span>`:''}<span class="wa">Order ↗</span></a></li>`}).join('')}</ul><div class="service-bar"></div></div>`).join('')}</div></section>
+<section id="why"><p class="section-label reveal">Our Advantage</p><h2 class="section-title reveal reveal-delay-1">Why Choose <em>Rehmat</em><br>Internet Cafe?</h2>
+<div class="why-grid"><div class="why-list">${S.why.map((w,i)=>`<div class="why-item reveal reveal-delay-${i%4}"><div class="why-item-num">${String(i+1).padStart(2,'0')}</div><div class="why-item-content"><h3>${esc(w.t)}</h3><p>${esc(w.d)}</p></div></div>`).join('')}</div>
+<div class="why-visual reveal reveal-delay-2"><div class="why-big-card"><h3>Everything under</h3><div class="big-num">1</div><p>Roof</p></div><div class="why-secondary-cards"><div class="why-sec-card"><div class="num">${total}</div><div class="lbl">Services</div></div><div class="why-sec-card"><div class="num">Accurate</div><div class="lbl">Form Filling</div></div><div class="why-sec-card"><div class="num">Fast</div><div class="lbl">Service</div></div><div class="why-sec-card"><div class="num">Fair</div><div class="lbl">Pricing</div></div></div></div></div></section>
+<section id="mission"><div style="max-width:1300px;margin:0 auto"><div style="text-align:center"><p class="section-label reveal" style="justify-content:center">Our Purpose</p><h2 class="section-title reveal reveal-delay-1">Mission &amp; <em>Vision</em></h2></div>
+<div class="mv-grid"><div class="mv-card reveal" data-label="M"><span class="icon">🎯</span><h3>Our Mission</h3><p>${esc(S.mission)}</p></div><div class="mv-card reveal reveal-delay-2" data-label="V"><span class="icon">🌟</span><h3>Our Vision</h3><p>${esc(S.vision)}</p></div></div></div></section>
+<section id="contact"><p class="section-label reveal">Get In Touch</p><h2 class="section-title reveal reveal-delay-1">Reach Out to <em>Us</em></h2>
+<div class="contact-inner"><div class="contact-info reveal"><h3>We're Here to Help</h3><p>Message us on WhatsApp, visit us, or follow us on Instagram.</p><div class="contact-links">
+${S.phone?cl('📞','Phone',S.phone,''):''}${S.address?cl('📍','Address',S.address,''):''}${S.hours?cl('🕒','Opening Hours',S.hours,''):''}${web?cl('🌐','Website',web.replace(/^https:\/\//,''),web):''}${ig?cl('📸','Instagram',ig.replace(/^https:\/\/(www\.)?/,''),ig):''}</div></div>
+<div class="contact-form-area reveal reveal-delay-2"><h3>Message Us on WhatsApp</h3><div class="form-group"><label>Your Name</label><input type="text" id="fName" placeholder="Enter your name"></div><div class="form-group"><label>How Can We Help?</label><textarea id="fMsg" placeholder="Describe the service you need..."></textarea></div><button class="form-submit" id="sendBtn">Send on WhatsApp</button></div></div></section>
+<footer><div class="footer-inner"><div class="footer-logo">${esc(S.logo1)}<span>${esc(S.logo2)}</span></div><p class="footer-copy">© 2026 ${esc(S.brand)}. All rights reserved.</p><div class="footer-social">${ig?`<a href="${esc(ig)}" target="_blank" rel="noopener" class="social-btn" title="Instagram">📸</a>`:''}${web?`<a href="${esc(web)}" target="_blank" rel="noopener" class="social-btn" title="Website">🌐</a>`:''}<button class="admin-btn" id="adminOpen">Admin</button></div></div></footer>
+<div class="modal" id="adminModal"><div class="modal-box wide" id="adminBox"></div></div>`;
+  fx();
+}
+
+function fx(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;so.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count;let v=0;const st=Math.max(t/120,.05);(function u(){v=Math.min(v+st,t);el.textContent=Math.floor(v);if(v<t)requestAnimationFrame(u)})()})}),{threshold:.3});
+  const hs=$('.hero-stats');if(hs)so.observe(hs);
+}
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;const c=$('#cursor');if(c){c.style.left=mx+'px';c.style.top=my+'px'}});
+(function tr(){tx+=(mx-tx)*.12;ty+=(my-ty)*.12;const t=$('#trail');if(t){t.style.left=tx+'px';t.style.top=ty+'px'}requestAnimationFrame(tr)})();
+document.addEventListener('mouseover',e=>{const c=$('#cursor');if(c)c.style.transform=e.target.closest('a,button,.service-card')?'translate(-50%,-50%) scale(2.5)':'translate(-50%,-50%) scale(1)'});
+window.addEventListener('scroll',()=>{const n=$('#navbar');if(n)n.classList.toggle('scrolled',scrollY>50);const b=$('#pbar');if(b)b.style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'%';const y=scrollY,g=$('.hero-grid');if(g)g.style.transform=`translateY(${y*.3}px)`});
+
+function drawAdmin(){
+  const f=(l,k,a)=>`<div class="form-group"><label>${l}</label>${a?`<textarea data-k="${k}">${esc(E[k])}</textarea>`:`<input data-k="${k}" value="${esc(E[k])}">`}</div>`;
+  $('#adminBox').innerHTML=`<button class="modal-x" data-act="close">×</button><h3>Admin Panel</h3><p class="sub">Edit anything, then press Save &amp; Publish. Changes go live for all visitors.</p>
+<div class="adm-h">Ordering &amp; contact</div>
+${f('WhatsApp number (digits only, with country code, e.g. 919876543210)','whatsapp')}${f('Phone (shown on site)','phone')}${f('Address','address')}${f('Opening hours','hours')}${f('Announcement bar (leave empty to hide)','notice')}${f('Instagram link (https://)','instagram')}${f('Website link (https://)','website')}
+<div class="adm-h">Brand &amp; hero</div>
+${f('Business name','brand')}${f('Logo word 1','logo1')}${f('Logo word 2','logo2')}${f('Hero title line 1','title1')}${f('Hero title line 2','title2')}${f('Hero description','tagline',1)}
+<div class="adm-h">About, mission &amp; vision</div>${f('About paragraph 1','about1',1)}${f('About paragraph 2','about2',1)}${f('Mission','mission',1)}${f('Vision','vision',1)}
+<div class="adm-h">Services &amp; pricing</div>
+${E.services.map((c,i)=>`<div class="ac"><div class="ar"><input class="sm" data-s="${i}" data-f="icon" value="${esc(c.icon)}"><input data-s="${i}" data-f="title" value="${esc(c.title)}"><button class="mini" data-act="delc" data-i="${i}">Delete</button></div>${c.items.map((it,j)=>`<div class="ar"><input data-s="${i}" data-j="${j}" data-f="name" value="${esc(it.name)}" placeholder="Service name"><input class="sm" data-s="${i}" data-j="${j}" data-f="price" value="${esc(it.price)}" placeholder="Price"><button class="mini" data-act="deli" data-i="${i}" data-j="${j}">✕</button></div>`).join('')}<button class="mini" data-act="addi" data-i="${i}">+ Service</button></div>`).join('')}
+<button class="mini" data-act="addc">+ New category</button>
+<div class="adm-h">Why choose us</div>
+${E.why.map((w,i)=>`<div class="ar"><input data-w="${i}" data-f="t" value="${esc(w.t)}"><input data-w="${i}" data-f="d" value="${esc(w.d)}"><button class="mini" data-act="delw" data-i="${i}">✕</button></div>`).join('')}<button class="mini" data-act="addw">+ Add point</button>
+<div class="savebar"><button class="form-submit" data-act="save">Save &amp; Publish</button><p class="msg" id="admMsg"></p></div>`;
+}
+async function openAdmin(){
+  const m=$('#adminModal'),b=$('#adminBox');m.classList.add('open');
+  b.innerHTML='<button class="modal-x" data-act="close">×</button><h3>Admin Panel</h3><p class="sub">Checking access…</p>';
+  let can=false;
+  try{if(!window.claude)throw 0;user=user||await TO(claude.use('user'),8000);art=art||await TO(claude.use('artifact'),8000);can=!!(user&&art&&await user.canEdit())}catch(e){}
+  if(!can){b.innerHTML='<button class="modal-x" data-act="close">×</button><h3>Admin Panel</h3><p class="sub">Only the site owner can edit this website. Open this page while signed in to the owner\'s claude.ai account.</p>';return}
+  E=JSON.parse(JSON.stringify(S));drawAdmin();
+}
+async function save(){
+  const m=$('#admMsg');m.className='msg';
+  E.whatsapp=digits(E.whatsapp);
+  E.services.forEach(c=>c.items.forEach(i=>{i.name=i.name.trim();i.price=i.price.trim()}));
+  S=E;
+  const c=document.documentElement.cloneNode(true);
+  c.querySelector('#app').innerHTML='';
+  c.querySelector('#siteState').textContent=JSON.stringify(S).replace(/</g,'\\u003c');
+  c.removeAttribute('data-theme');c.removeAttribute('style');
+  m.textContent='Publishing…';
+  try{await art.publish('<!DOCTYPE html>\n'+c.outerHTML);m.className='msg ok';m.textContent='Published. Reloading…'}
+  catch(err){m.textContent='Could not publish: '+(err&&err.message||'unknown error')}
+}
+const sure=b=>{if(b.dataset.sure)return true;b.dataset.sure=1;const o=b.textContent;b.textContent='Sure?';setTimeout(()=>{b.textContent=o;delete b.dataset.sure},3000);return false};
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-nowa]')){e.preventDefault();toast('WhatsApp ordering is not set up yet. Please contact us on Instagram.');return}
+  if(e.target.closest('#adminOpen')){openAdmin();return}
+  if(e.target.id==='adminModal'){e.target.classList.remove('open');return}
+  if(e.target.closest('#sendBtn')){const u=waUrl(`Hello ${S.brand}! My name is ${$('#fName').value.trim()||'a customer'}.\n${$('#fMsg').value.trim()}`);if(!u){toast('WhatsApp is not set up yet. Please contact us on Instagram.');return}const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
+  const b=e.target.closest('[data-act]');if(!b||!E&&b.dataset.act!=='close')return;
+  const a=b.dataset.act,i=+b.dataset.i,j=+b.dataset.j;
+  if(a==='close'){$('#adminModal').classList.remove('open');return}
+  if(a==='save'){save();return}
+  if((a==='delc'||a==='deli'||a==='delw')&&!sure(b))return;
+  if(a==='delc')E.services.splice(i,1);
+  else if(a==='deli')E.services[i].items.splice(j,1);
+  else if(a==='addi')E.services[i].items.push({name:'New service',price:''});
+  else if(a==='addc')E.services.push({icon:'✦',title:'New Category',items:[{name:'New service',price:''}]});
+  else if(a==='delw')E.why.splice(i,1);
+  else if(a==='addw')E.why.push({t:'New point',d:''});
+  else return;
+  const sc=$('#adminBox').scrollTop;drawAdmin();$('#adminBox').scrollTop=sc;
+});
+document.addEventListener('input',e=>{
+  if(!E||!e.target.closest('#adminBox'))return;
+  const d=e.target.dataset,v=e.target.value;
+  if(d.k)E[d.k]=v;
+  else if(d.s!==undefined){const c=E.services[d.s];if(d.j!==undefined)c.items[d.j][d.f]=v;else c[d.f]=v}
+  else if(d.w!==undefined)E.why[d.w][d.f]=v;
+});
+render();
+})();
+</script>
+</body>
+</html>
